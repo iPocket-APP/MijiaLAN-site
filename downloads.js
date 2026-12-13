@@ -14,9 +14,9 @@
   const installers = {
     macos: document.querySelector('[data-download-platform="macos"]').href,
     windows:
-      "https://github.com/iPocket-APP/MijiaLAN/releases/download/rs-v0.5.0-b18/MijiaLAN-rs-0.5.0-b18-windows-x86_64.msi",
+      "https://github.com/iPocket-APP/MijiaLAN/releases/download/rs-v0.5.1-b19/MijiaLAN-rs-0.5.1-b19-windows-x86_64.msi",
     linux:
-      "https://github.com/iPocket-APP/MijiaLAN/releases/download/rs-v0.5.0-b18/MijiaLAN-rs-0.5.0-b18-linux-x86_64.deb",
+      "https://github.com/iPocket-APP/MijiaLAN/releases/download/rs-v0.5.1-b19/MijiaLAN-rs-0.5.1-b19-linux-x86_64.deb",
   };
 
   function desktopPlatform() {
