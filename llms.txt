@@ -1,0 +1,27 @@
+# MijiaLAN
+
+> Free, open-source local control utility and Apple Home (HomeKit) bridge for Xiaomi Home (Mijia) Wi-Fi devices on macOS, Windows, and Linux.
+
+MijiaLAN communicates directly with compatible Xiaomi / Mijia Wi-Fi smart home devices over the local network (MiIO / MIoT-Spec over UDP port 54321). On macOS 12 or later, it runs as a native Swift menu bar application that also exposes selected devices to Apple Home and Siri via a local HAP-IP bridge, storing device tokens and pairing keys in the macOS Keychain.
+
+## Key Facts
+
+- Latest native macOS release: v0.5.3 (Universal DMG for Apple Silicon & Intel, Developer ID signed and Apple notarized, requires macOS 12+)
+- Cross-platform edition: Rust v0.5.1 for Windows (x64 MSI), Linux (x86-64 DEB), and macOS
+- Supported categories: Local IP reachable Mijia Wi-Fi lights, smart plugs, multi-gang wall switches, fans, ceiling fan lights, air conditioners / AC partners, air purifiers, curtain motors, and environmental sensors
+- Protocol scope: Direct local Wi-Fi LAN only; Bluetooth-only / Bluetooth Mesh (GATT) sub-devices without local IP addresses are automatically skipped during Xiaomi Home QR import
+- License: MIT Open Source
+
+## Primary Pages
+
+- [MijiaLAN 官方网站（简体中文）](https://mijialan.ipocket.xyz/): 产品概览、功能特性、三步配置说明、安装包下载与常见问题
+- [MijiaLAN Official Website (English)](https://mijialan.ipocket.xyz/en/): Product overview, features, 3-step setup guide, downloads, and FAQ
+
+## Documentation & Releases
+
+- [GitHub Repository](https://github.com/iPocket-APP/MijiaLAN): Source code, architecture, and issue tracker
+- [English README & Device Compatibility](https://github.com/iPocket-APP/MijiaLAN/blob/main/README.en.md): Detailed setup instructions and tested Mijia device models
+- [中文说明文档与设备支持列表](https://github.com/iPocket-APP/MijiaLAN/blob/main/README.md): 安装配置指南与已测试型号清单
+- [Releases & Changelogs](https://github.com/iPocket-APP/MijiaLAN/releases): Official signed installers and release notes
+- [Privacy Policy (English)](https://github.com/iPocket-APP/MijiaLAN/blob/main/PRIVACY.en.md): Local Keychain storage and diagnostic report privacy details
+- [App 隐私说明（中文）](https://github.com/iPocket-APP/MijiaLAN/blob/main/PRIVACY.md): 本机钥匙串存储与脱敏诊断隐私政策

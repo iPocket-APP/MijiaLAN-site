@@ -1,3 +1,4 @@
+/* Source script: run `node scripts/optimize.mjs` after editing to update analytics.min.js. */
 (() => {
   const measurementId = "G-PS823ESX5Q";
   const panel = document.querySelector("#analytics-consent");
@@ -98,6 +99,7 @@
       const response = await fetch("https://tools.ipocket.xyz/cdn-cgi/trace", {
         cache: "no-store",
         credentials: "omit",
+        priority: "low",
         referrerPolicy: "no-referrer",
         signal: AbortSignal.timeout(2500),
       });
@@ -168,10 +170,27 @@
     });
   }
 
+  function runWhenIdle(task) {
+    const schedule = () => {
+      if ("requestIdleCallback" in window) {
+        window.requestIdleCallback(task, { timeout: 2000 });
+      } else {
+        setTimeout(task, 120);
+      }
+    };
+    if (document.readyState === "complete") {
+      schedule();
+    } else {
+      window.addEventListener("load", schedule, { once: true });
+    }
+  }
+
   if (choice === null) {
     window[disableKey] = true;
-    if (settings.dataset.analyticsSettings === "regional") void applyRegionalDefault();
+    if (settings.dataset.analyticsSettings === "regional") {
+      runWhenIdle(() => void applyRegionalDefault());
+    }
   } else {
-    applyChoice();
+    runWhenIdle(applyChoice);
   }
 })();

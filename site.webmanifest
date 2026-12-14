@@ -1,0 +1,26 @@
+{
+  "name": "MijiaLAN",
+  "short_name": "MijiaLAN",
+  "description": "Local Xiaomi Home control and Apple Home (HomeKit) bridge for macOS.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f4f7f5",
+  "theme_color": "#0f6a56",
+  "icons": [
+    {
+      "src": "/assets/favicon-64.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/mijialan-icon-128.webp",
+      "sizes": "128x128",
+      "type": "image/webp"
+    },
+    {
+      "src": "/assets/mijialan-icon.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    }
+  ]
+}

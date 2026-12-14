@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f7f5" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a100e" />
+    <meta name="robots" content="noindex, follow" />
+    <script>
+      try {
+        const s = localStorage.getItem("color-scheme");
+        if (s === "light" || s === "dark") {
+          document.querySelector('meta[name="color-scheme"]').content = s;
+        }
+      } catch {}
+    </script>
+    <title>404 页面未找到 · Page Not Found | MijiaLAN</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="/assets/mijialan-icon.png" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f7f5;
+        --card: #ffffff;
+        --ink: #101916;
+        --muted: #43544e;
+        --accent: #0f6a56;
+        --accent-on: #f7fcfa;
+        --line: rgba(16, 25, 22, 0.12);
+      }
+      :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+        color-scheme: dark;
+        --bg: #0a100e;
+        --card: #111917;
+        --ink: #e9f1ed;
+        --muted: #a6b9b1;
+        --accent: #38cfa9;
+        --accent-on: #04211a;
+        --line: rgba(233, 241, 237, 0.14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+          --bg: #0a100e;
+          --card: #111917;
+          --ink: #e9f1ed;
+          --muted: #a6b9b1;
+          --accent: #38cfa9;
+          --accent-on: #04211a;
+          --line: rgba(233, 241, 237, 0.14);
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 1.5rem;
+        background: var(--bg);
+        color: var(--ink);
+        font-family:
+          -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", system-ui, sans-serif;
+        line-height: 1.6;
+      }
+      main {
+        max-width: 28rem;
+        width: 100%;
+        padding: 2.25rem 2rem;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: var(--card);
+        text-align: center;
+      }
+      img {
+        width: 3.25rem;
+        height: 3.25rem;
+        margin: 0 auto 1rem;
+        border-radius: 12px;
+      }
+      .code {
+        margin: 0;
+        color: var(--accent);
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+      h1 {
+        margin: 0.4rem 0 0.65rem;
+        font-size: 1.55rem;
+        letter-spacing: -0.02em;
+      }
+      p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.65rem;
+        margin-top: 1.6rem;
+      }
+      a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.75rem;
+        padding: 0.6rem 1.15rem;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        color: var(--ink);
+        font-size: 0.92rem;
+        font-weight: 650;
+        text-decoration: none;
+      }
+      a.primary {
+        border-color: transparent;
+        background: var(--accent);
+        color: var(--accent-on);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="/assets/mijialan-icon-128.webp" width="52" height="52" alt="MijiaLAN" />
+      <p class="code">HTTP 404</p>
+      <h1>页面未找到 · Page Not Found</h1>
+      <p>你访问的链接不存在或已移动。请返回 MijiaLAN 首页继续浏览或下载最新版本。</p>
+      <div class="actions">
+        <a class="primary" href="/">返回中文首页</a>
+        <a href="/en/" lang="en" hreflang="en">English Home</a>
+        <a href="https://github.com/iPocket-APP/MijiaLAN/releases">GitHub Releases</a>
+      </div>
+    </main>
+  </body>
+</html>

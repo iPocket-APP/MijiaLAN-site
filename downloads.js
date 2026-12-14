@@ -1,3 +1,88 @@
+/* Source script: run `node scripts/optimize.mjs` after editing to update downloads.min.js. */
+(() => {
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  const themeButton = document.querySelector("[data-theme-toggle]");
+  const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  const themeColors = { light: "#f4f7f5", dark: "#0a100e" };
+
+  function readStoredScheme() {
+    try {
+      const value = localStorage.getItem("color-scheme");
+      return value === "light" || value === "dark" ? value : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function effectiveScheme() {
+    if (meta && (meta.content === "light" || meta.content === "dark")) {
+      return meta.content;
+    }
+    return darkQuery.matches ? "dark" : "light";
+  }
+
+  function syncThemeUI() {
+    const current = effectiveScheme();
+    const locked = meta && (meta.content === "light" || meta.content === "dark");
+    for (const tag of document.querySelectorAll('meta[name="theme-color"]')) {
+      if (locked) {
+        tag.content = themeColors[current];
+      } else {
+        tag.content = tag.media.includes("dark") ? themeColors.dark : themeColors.light;
+      }
+    }
+    const sourceMedia =
+      meta?.content === "dark"
+        ? "all"
+        : meta?.content === "light"
+          ? "not all"
+          : "(prefers-color-scheme: dark)";
+    for (const source of document.querySelectorAll('source[data-theme-source="dark"]')) {
+      if (source.media !== sourceMedia) source.media = sourceMedia;
+    }
+    if (!themeButton) return;
+    const label =
+      current === "dark" ? themeButton.dataset.labelLight : themeButton.dataset.labelDark;
+    if (label) {
+      themeButton.setAttribute("aria-label", label);
+      themeButton.setAttribute("title", label);
+    }
+  }
+
+  if (meta) {
+    syncThemeUI();
+
+    if (themeButton) {
+      themeButton.addEventListener("click", () => {
+        const next = effectiveScheme() === "dark" ? "light" : "dark";
+        const system = darkQuery.matches ? "dark" : "light";
+        if (next === system) {
+          meta.content = "light dark";
+          try {
+            localStorage.removeItem("color-scheme");
+          } catch {}
+        } else {
+          meta.content = next;
+          try {
+            localStorage.setItem("color-scheme", next);
+          } catch {}
+        }
+        syncThemeUI();
+      });
+    }
+
+    darkQuery.addEventListener("change", syncThemeUI);
+
+    window.addEventListener("storage", (event) => {
+      if (event.key !== "color-scheme" && event.key !== null) return;
+      const saved = readStoredScheme();
+      meta.content = saved || "light dark";
+      syncThemeUI();
+    });
+  }
+})();
+
+/* Source script: run `node scripts/optimize.mjs` after editing to update downloads.min.js. */
 (() => {
   const picker = document.querySelector("[data-platform-picker]");
   if (!picker) return;
