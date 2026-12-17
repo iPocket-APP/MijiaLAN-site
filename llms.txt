@@ -6,7 +6,7 @@ MijiaLAN communicates directly with compatible Xiaomi / Mijia Wi-Fi smart home d
 
 ## Key Facts
 
-- Latest native macOS release: v0.5.3 (Universal DMG for Apple Silicon & Intel, Developer ID signed and Apple notarized, requires macOS 12+)
+- Latest native macOS release: v0.5.4 (Universal DMG for Apple Silicon & Intel, Developer ID signed and Apple notarized, requires macOS 12+)
 - Cross-platform edition: Rust v0.5.1 for Windows (x64 MSI), Linux (x86-64 DEB), and macOS
 - Supported categories: Local IP reachable Mijia Wi-Fi lights, smart plugs, multi-gang wall switches, fans, ceiling fan lights, air conditioners / AC partners, air purifiers, curtain motors, and environmental sensors
 - Protocol scope: Direct local Wi-Fi LAN only; Bluetooth-only / Bluetooth Mesh (GATT) sub-devices without local IP addresses are automatically skipped during Xiaomi Home QR import
