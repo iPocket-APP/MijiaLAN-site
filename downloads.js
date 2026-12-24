@@ -99,9 +99,9 @@
   const installers = {
     macos: document.querySelector('[data-download-platform="macos"]').href,
     windows:
-      "https://github.com/iPocket-APP/MijiaLAN/releases/download/rs-v0.5.5-b21/MijiaLAN-rs-0.5.5-b21-windows-x86_64.msi",
+      "https://github.com/iPocket-APP/MijiaLAN/releases/download/rs-v0.5.6-b22/MijiaLAN-rs-0.5.6-b22-windows-x86_64.msi",
     linux:
-      "https://github.com/iPocket-APP/MijiaLAN/releases/download/rs-v0.5.5-b21/MijiaLAN-rs-0.5.5-b21-linux-x86_64.deb",
+      "https://github.com/iPocket-APP/MijiaLAN/releases/download/rs-v0.5.6-b22/MijiaLAN-rs-0.5.6-b22-linux-x86_64.deb",
   };
 
   function desktopPlatform() {

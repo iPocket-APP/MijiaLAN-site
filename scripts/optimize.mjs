@@ -57,7 +57,7 @@ for (const [htmlPath, prefix] of [
   html = html
     .replace(
       /src="[^"]*downloads(?:\.min)?\.js[^"]*"/,
-      `src="${prefix}/downloads.min.js?v=rs-0.5.5-b21"`,
+      `src="${prefix}/downloads.min.js?v=rs-0.5.6-b22"`,
     )
     .replace(
       /src="[^"]*analytics(?:\.min)?\.js[^"]*"/,
